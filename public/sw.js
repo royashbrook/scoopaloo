@@ -5,11 +5,14 @@
 //     deployment; offline falls back to the cached shell.
 //   - hashed/static assets stay cache-first: their names change when they change.
 //   - only ok responses are ever cached.
-const CACHE = 'scoopaloo-v17'
+const CACHE = 'scoopaloo-v18'
 const SHELL = [
   '/',
   '/manifest.webmanifest',
   '/rescue.html',
+  '/transfer.html',
+  '/transfer.js',
+  '/transfer.css',
   '/assets/scoopaloo-atlas.webp?v=3',
   '/assets/player-walk.webp?v=2',
   '/assets/brand/scoopaloo-logo.svg',
