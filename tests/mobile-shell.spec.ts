@@ -193,7 +193,9 @@ test('bottom menu actions work outside a shift and Store returns to ready or res
     }, { safeTop: SAFE_TOP, safeBottom: SAFE_BOTTOM })
     expect(aboutLayout.insideSafeArea, size.name).toBe(true)
     expect(aboutLayout.fits, size.name).toBe(true)
-    expect(aboutLayout.targets, size.name).toHaveLength(4)
+    const files = aboutDialog.getByRole('button', { name: 'Save / load files', exact: true })
+    await expect(files).toBeVisible()
+    expect(aboutLayout.targets, size.name).toHaveLength(5)
     for (const target of aboutLayout.targets) {
       expect(target.width, size.name).toBeGreaterThanOrEqual(44)
       expect(target.height, size.name).toBeGreaterThanOrEqual(44)
@@ -204,6 +206,8 @@ test('bottom menu actions work outside a shift and Store returns to ready or res
     const closeAbout = aboutDialog.getByRole('button', { name: 'Close about' })
     if (index === 0) {
       await expect(closeAbout).toBeFocused()
+      await page.keyboard.press('Tab')
+      await expect(files).toBeFocused()
       for (const [name] of links) {
         await page.keyboard.press('Tab')
         await expect(aboutDialog.getByRole('link', { name, exact: true })).toBeFocused()
