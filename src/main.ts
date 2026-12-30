@@ -1,4 +1,8 @@
 import QRCode from 'qrcode'
+document.getElementById('game-files')?.addEventListener('click', event => {
+  event.preventDefault()
+  location.replace('/transfer.html')
+})
 import './style.css'
 import {
   campaignCompleted,
