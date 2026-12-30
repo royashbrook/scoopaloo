@@ -1223,6 +1223,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--ink) 45%, transparent); 
 dialog form { position: absolute; right: .7rem; top: .5rem; }
 .close { min-width: 44px; min-height: 44px; background: transparent; font-size: 2rem; cursor: pointer; }
 .save-mark { font-size: 2rem; color: var(--rose); }
+#game-files { min-height: 44px; padding: .5rem 1rem; font: inherit; }
 #save-title, #about-title { margin: .1rem 2rem .35rem; font-size: 1.25rem; }
 .save-copy { margin: 0 auto .6rem; max-width: 17rem; font-size: 13px; font-weight: 900; line-height: 1.25; }
 #save-qr { display: block; width: min(15rem, 100%); margin: .4rem auto .7rem; border-radius: var(--radius); }
